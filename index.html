@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101914">
+<meta name="description" content="FREEWING — a private, offline-first space for songwriting and creative writing.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>FREEWING — Write without boundaries</title>
+<style>
+:root{--bg:#101914;--panel:#18231d;--panel2:#202d25;--ink:#f2f1e9;--muted:#a8b2a6;--line:#344238;--accent:#d8b978;--accent2:#b9cba9;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#344638 0,transparent 42%),var(--bg);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:1440px;margin:auto;padding:22px clamp(14px,3vw,42px) 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:13px}.mark{width:45px;height:45px;border:1px solid #a9b99988;border-radius:50%;display:grid;place-items:center;color:var(--accent);font-size:25px}
+.brand-name{font:600 22px/1 Georgia,serif;letter-spacing:.19em}.tagline{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
+.header-actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:10px 14px;border-radius:10px;font-size:13px;transition:.18s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}.btn.primary{background:var(--accent);color:#182018;border-color:var(--accent);font-weight:700}.btn.quiet{background:transparent}
+.hero{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:27px 30px;border:1px solid #65766355;border-radius:18px;background:linear-gradient(110deg,#26392d,#17241d 65%,#1c2b22);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden;position:relative}
+.hero:after{content:"✧";position:absolute;right:5%;top:-38px;font:180px Georgia,serif;color:#d8b97812}
+.hero h1{font:normal clamp(30px,4vw,48px)/1.05 Georgia,serif;margin:0 0 10px}.hero p{margin:0;color:#c2cdbf;max-width:570px}.hero small{color:var(--accent);letter-spacing:.15em;text-transform:uppercase}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px}
+.sidebar,.workspace{border:1px solid var(--line);border-radius:16px;background:#17221cdd;box-shadow:var(--shadow)}
+.sidebar{padding:16px;height:fit-content}.side-label{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:9px 9px 8px}
+.nav{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border:0;color:var(--muted);padding:11px 12px;border-radius:9px;margin:2px 0}.nav:hover,.nav.active{background:#2a392e;color:var(--ink)}.nav.active{box-shadow:inset 2px 0 var(--accent)}.nav span:first-child{width:19px;text-align:center;color:var(--accent)}
+.side-bottom{border-top:1px solid var(--line);margin-top:17px;padding:15px 8px 2px;color:var(--muted);font-size:11px}
+.workspace{min-height:590px;padding:clamp(16px,2.4vw,28px)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.page-title{font:normal 25px Georgia,serif}.sub{font-size:12px;color:var(--muted);margin-top:4px}
+.toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:13px;padding:17px;background:linear-gradient(145deg,#202e25,#18231d);min-height:145px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.18s}
+.card:hover{border-color:#bda66c;transform:translateY(-2px)}.card .glyph{font-size:22px;color:var(--accent)}.card h3{font:normal 18px Georgia,serif;margin:13px 0 3px}.card p{font-size:11px;color:var(--muted);margin:0}.card-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:15px}
+.empty{border:1px dashed #536354;border-radius:14px;padding:40px 20px;text-align:center;color:var(--muted)}.empty strong{display:block;font:normal 22px Georgia,serif;color:var(--ink);margin-bottom:8px}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:18px}
+.editor-main{min-width:0}.title-input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:normal clamp(25px,3vw,35px) Georgia,serif;padding:8px 0 14px;outline:none}
+.editor-meta{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.field{background:#202d25;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px}
+.lyrics{width:100%;min-height:440px;resize:vertical;background:#f0ecdf;color:#263027;border:0;border-radius:10px;padding:24px clamp(16px,3vw,36px);font:18px/1.85 Georgia,serif;outline:2px solid transparent;box-shadow:inset 0 0 0 1px #d0c9b6}
+.lyrics:focus{outline-color:#d8b978}.editor-side{border-left:1px solid var(--line);padding-left:16px}.side-heading{font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:4px 0 12px}
+.section-btn{width:100%;text-align:left;background:#202d25;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 10px;margin:4px 0;font-size:12px}.section-btn:hover{border-color:var(--accent)}
+.note-box{width:100%;min-height:120px;background:#202d25;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:10px;font-size:12px;resize:vertical}
+.status{font-size:11px;color:var(--muted)}.status b{color:var(--accent2);font-weight:500}
+.search{width:min(280px,100%);background:#202d25;border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:10px 12px}
+.modal-back{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:18px;z-index:5}.modal-back.open{display:grid}.modal{width:min(440px,100%);background:#1b2920;border:1px solid #536354;border-radius:16px;padding:22px;box-shadow:var(--shadow)}.modal h2{font:normal 23px Georgia,serif;margin:0 0 15px}.modal input,.modal select{width:100%;margin:6px 0 12px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#e1d0a4;color:#20271f;padding:10px 16px;border-radius:9px;font-size:12px;transition:.2s;z-index:10;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{display:flex;justify-content:space-between;gap:12px;color:#839083;font-size:10px;margin:18px 4px 0;flex-wrap:wrap}
+body.light{--bg:#e9e7dc;--panel:#fff;--panel2:#f5f2e9;--ink:#263027;--muted:#697467;--line:#c9cdbf;--shadow:0 12px 35px #27342612;background:radial-gradient(ellipse at 75% -10%,#d4dfce 0,transparent 42%),var(--bg)}
+body.light .sidebar,body.light .workspace{background:#f8f7f0}body.light .hero{background:linear-gradient(110deg,#dce7d7,#f4f0e4);color:#243027}body.light .hero p{color:#586658}body.light .card{background:linear-gradient(145deg,#fff,#f0f0e7)}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{display:flex;gap:4px;overflow:auto;padding:8px}.side-label,.side-bottom{display:none}.nav{white-space:nowrap;width:auto;margin:0}.editor{grid-template-columns:1fr}.editor-side{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}.hero{align-items:start;flex-direction:column}.workspace{min-height:500px}}
+@media(max-width:480px){.app{padding:14px 10px 25px}header{align-items:flex-start}.brand-name{font-size:18px}.tagline{font-size:9px}.header-actions .btn{padding:8px}.hero{padding:21px}.toolbar{align-items:flex-start}.lyrics{font-size:16px;min-height:380px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="mark">✦</div><div><div class="brand-name">FREEWING</div><div class="tagline">Write without boundaries</div></div></div>
+  <div class="header-actions"><button class="btn quiet" id="themeBtn" title="Change appearance">☼ Appearance</button><button class="btn" id="backupBtn">↧ Backup</button><button class="btn primary" id="newBtn">＋ New writing</button></div>
+</header>
+<section class="hero"><div><small>A private creative sanctuary</small><h1>Your words. Your world.<br>Your freedom.</h1><p>A quiet place for songs, poems, fragments and every thought worth keeping. No AI. No audience. Just your imagination.</p></div><div style="font:italic 14px Georgia,serif;color:var(--accent)">✧ Take up space. Make your own sky.</div></section>
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-label">Your space</div>
+  <button class="nav active" data-view="all"><span>▤</span> All writing</button>
+  <button class="nav" data-view="songs"><span>♫</span> Songs</button>
+  <button class="nav" data-view="scrapbook"><span>✎</span> Scrapbook</button>
+  <button class="nav" data-view="poetry"><span>❧</span> Poetry</button>
+  <button class="nav" data-view="melody"><span>♬</span> Melody journal</button>
+  <button class="nav" data-view="archive"><span>⌑</span> Archive</button>
+  <div class="side-label" style="margin-top:22px">A clear page</div>
+  <button class="nav" data-view="open"><span>✧</span> Open sky</button>
+  <div class="side-bottom">Your writing stays in this browser on this device. Export backups regularly.</div>
+</aside>
+<main class="workspace" id="main"></main>
+</div>
+<footer><span>FREEWING · An independent writing space</span><span>Private by design · No AI · No tracking · Offline-ready</span></footer>
+</div>
+<div class="modal-back" id="modalBack"><div class="modal"><h2>Begin something new</h2><label for="newTitle" class="sub">Give this page a name</label><input id="newTitle" class="field" placeholder="A title, a thought, a feeling…" maxlength="120"><label class="sub" for="newType">Choose a space</label><select id="newType" class="field"><option value="song">Song</option><option value="scrapbook">Scrapbook</option><option value="poetry">Poetry</option><option value="melody">Melody journal</option><option value="free">Free writing</option></select><div class="modal-actions"><button class="btn" id="cancelNew">Cancel</button><button class="btn primary" id="createNew">Create page</button></div></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<script>
+(() => {
+'use strict';
+const KEY='freewing.library.v1';
+const $=s=>document.querySelector(s);
+let items=[],current=null,view='all',saveTimer=null;
+const now=()=>new Date().toISOString();
+const id=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');items=Array.isArray(v)?v:[]}catch{items=[]}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(items));setStatus('Saved on this device')}catch(e){setStatus('Storage full — export a backup');toast('Could not save. Export a backup and free storage.');}}
+function setStatus(s){const el=$('#saveStatus');if(el)el.innerHTML='<b>'+esc(s)+'</b>'}
+function toast(s){const el=$('#toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+function typeName(t){return ({song:'Song',scrapbook:'Scrapbook',poetry:'Poetry',melody:'Melody journal',free:'Free writing'})[t]||'Writing'}
+function newItem(type='song',title='Untitled'){const x={id:id(),title,type,body:'',notes:'',archived:false,created:now(),updated:now()};items.unshift(x);persist();openItem(x.id)}
+function updateCurrent(){if(!current)return;current.title=$('#docTitle')?.value||'Untitled';current.body=$('#docBody')?.value||'';current.notes=$('#docNotes')?.value||'';current.updated=now();persist()}
+function openItem(itemId){current=items.find(x=>x.id===itemId)||null;renderEditor()}
+function setView(v){view=v;current=null;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===v));render()}
+function render(){if(current){renderEditor();return}const main=$('#main');const names={all:'All writing',songs:'Songs',scrapbook:'Scrapbook',poetry:'Poetry',melody:'Melody journal',archive:'Archive',open:'Open sky'};let list=items.filter(x=>view==='archive'?x.archived:!x.archived&&(view==='all'||view==='open'||x.type===view.slice(0,-1)||x.type===view));if(view==='songs')list=items.filter(x=>!x.archived&&x.type==='song');if(view==='scrapbook'||view==='poetry'||view==='melody')list=items.filter(x=>!x.archived&&x.type===view);
+main.innerHTML=`<div class="toolbar"><div><div class="page-title">${names[view]||'Your writing'}</div><div class="sub">${list.length} ${list.length===1?'page':'pages'} · ${view==='archive'?'Kept for another day':'Your creative collection'}</div></div><div class="toolbar-actions"><input class="search" id="search" placeholder="⌕ Search your writing…"><button class="btn primary" id="listNew">＋ New page</button></div></div><div class="cards" id="cards"></div>`;
+const cards=$('#cards');if(!list.length){cards.innerHTML=`<div class="empty" style="grid-column:1/-1"><strong>${view==='open'?'A whole sky of possibility.':'Your next page is waiting.'}</strong>${view==='open'?'Start anywhere. There is no wrong first line.':'Create a page and give your ideas somewhere to land.'}<p><button class="btn primary" id="emptyNew">＋ Begin writing</button></p></div>`}else list.forEach(x=>cards.append(card(x)));
+$('#listNew').onclick=()=>showModal(view==='songs'?'song':view==='scrapbook'?'scrapbook':view==='poetry'?'poetry':view==='melody'?'melody':'free');$('#emptyNew')?.addEventListener('click',()=>showModal('free'));
+$('#search').oninput=e=>{const q=e.target.value.toLowerCase();[...cards.children].forEach(el=>el.style.display=el.dataset.search.includes(q)?'':'none')};
+}
+function card(x){const el=document.createElement('article');el.className='card';el.dataset.search=(x.title+' '+x.body+' '+x.notes).toLowerCase();const preview=(x.body||'A blank page, ready for you.').replace(/\s+/g,' ').slice(0,95);el.innerHTML=`<div><div class="glyph">${({song:'♫',scrapbook:'✎',poetry:'❧',melody:'♬',free:'✧'})[x.type]||'✧'}</div><h3>${esc(x.title||'Untitled')}</h3><p>${esc(preview)}</p></div><div class="card-foot"><span>${typeName(x.type)}</span><span>${new Date(x.updated).toLocaleDateString()}</span></div>`;el.onclick=()=>openItem(x.id);return el}
+function renderEditor(){const main=$('#main');if(!current){render();return}main.innerHTML=`<div class="toolbar"><div><button class="btn quiet" id="backBtn">← Back to library</button><div class="sub" style="margin-top:9px">${typeName(current.type)} · <span id="saveStatus"><b>Saved on this device</b></span></div></div><div class="toolbar-actions"><button class="btn" id="exportOne">↧ Export page</button><button class="btn" id="archiveBtn">${current.archived?'Restore':'Archive'}</button><button class="btn" id="deleteBtn">Delete</button></div></div><div class="editor"><section class="editor-main"><input class="title-input" id="docTitle" value="${esc(current.title)}" placeholder="Give your writing a title"><div class="editor-meta"><span class="field">${typeName(current.type)}</span><span class="field" id="wordCount">0 words</span><span class="field">Private · Local</span></div><textarea class="lyrics" id="docBody" spellcheck="true" placeholder="Let the first line arrive in its own time…">${esc(current.body)}</textarea></section><aside class="editor-side"><div class="side-heading">Shape the page</div>${['Verse 1','Pre-chorus','Chorus','Verse 2','Bridge','Final chorus','Outro','New stanza'].map(s=>`<button class="section-btn" data-insert="${s}">＋ ${s}</button>`).join('')}<div class="side-heading" style="margin-top:22px">Side thoughts</div><textarea class="note-box" id="docNotes" placeholder="Loose lines, word banks, reminders…">${esc(current.notes)}</textarea><p class="sub">These notes stay with this page.</p></aside></div>`;
+$('#backBtn').onclick=()=>{updateCurrent();current=null;render()};$('#docTitle').oninput=scheduleSave;$('#docBody').oninput=()=>{updateCount();scheduleSave()};$('#docNotes').oninput=scheduleSave;updateCount();
+document.querySelectorAll('[data-insert]').forEach(b=>b.onclick=()=>{const ta=$('#docBody'),s=b.dataset.insert;const start=ta.selectionStart,end=ta.selectionEnd;const insertion=(ta.value&&!ta.value.endsWith('\n')?'\n\n':'')+s+'\n\n';ta.setRangeText(insertion,start,end,'end');ta.focus();updateCount();scheduleSave()});
+$('#archiveBtn').onclick=()=>{updateCurrent();current.archived=!current.archived;persist();toast(current.archived?'Moved to archive':'Restored to library');current=null;render()};
+$('#deleteBtn').onclick=()=>{if(confirm('Delete this page permanently? Export it first if you may want it later.')){items=items.filter(x=>x.id!==current.id);current=null;persist();render();toast('Page deleted')}};
+$('#exportOne').onclick=()=>{updateCurrent();download(JSON.stringify(current,null,2),safeName(current.title)+'.json','application/json')};
+}
+function updateCount(){const el=$('#wordCount'),body=$('#docBody')?.value||'';if(el)el.textContent=(body.trim()?body.trim().split(/\s+/).length:0)+' words'}
+function scheduleSave(){clearTimeout(saveTimer);setStatus('Saving…');saveTimer=setTimeout(()=>{updateCurrent();updateCount()},250)}
+function showModal(type='song'){ $('#newType').value=type;$('#newTitle').value='';$('#modalBack').classList.add('open');$('#newTitle').focus()}
+function download(content,name,mime){const blob=new Blob([content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function safeName(s){return (s||'freewing-writing').replace(/[^a-z0-9-_]+/gi,'-').replace(/^-|-$/g,'').slice(0,70)||'freewing-writing'}
+$('#newBtn').onclick=()=>showModal();$('#cancelNew').onclick=()=>$('#modalBack').classList.remove('open');$('#createNew').onclick=()=>{const t=$('#newTitle').value.trim()||'Untitled';const type=$('#newType').value;$('#modalBack').classList.remove('open');newItem(type,t)};
+$('#modalBack').onclick=e=>{if(e.target===$('#modalBack'))$('#modalBack').classList.remove('open')};
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+$('#themeBtn').onclick=()=>{document.body.classList.toggle('light');localStorage.setItem('freewing.theme',document.body.classList.contains('light')?'light':'dark')};
+$('#backupBtn').onclick=()=>{if(current)updateCurrent();download(JSON.stringify({app:'FREEWING',version:1,exported:now(),items},null,2),'freewing-backup-'+new Date().toISOString().slice(0,10)+'.json','application/json');toast('Backup created')};
+const importBtn=document.createElement('button');importBtn.className='btn';importBtn.textContent='↥ Restore';importBtn.onclick=()=>$('#importFile').click();$('.header-actions').insertBefore(importBtn,$('#newBtn'));
+$('#importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text()),incoming=Array.isArray(data)?data:data.items;if(!Array.isArray(incoming))throw Error();if(confirm('Restore '+incoming.length+' pages? Existing pages with matching IDs will be replaced.')){const map=new Map(items.map(x=>[x.id,x]));incoming.forEach(x=>{if(x&&x.id&&typeof x.body==='string')map.set(x.id,x)});items=[...map.values()].sort((a,b)=>b.updated.localeCompare(a.updated));persist();render();toast('Backup restored')}}catch{alert('That file does not look like a FREEWING backup.')}e.target.value=''};
+load();if(localStorage.getItem('freewing.theme')==='light')document.body.classList.add('light');render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
